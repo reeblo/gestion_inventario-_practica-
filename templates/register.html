@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card register-card">
+      <div class="card-header bg-success text-white text-center py-4">
+        <i class="fas fa-user-plus fa-3x mb-3"></i>
+        <h3 class="mb-0">Crear Cuenta</h3>
+        <p class="mb-0 opacity-75">Sistema de Inventario</p>
+      </div>
+      <div class="card-body p-4">
+        <h4 class="text-center mb-4">
+          <i class="fas fa-user-cog me-2"></i>Registro de Usuario
+        </h4>
+        
+        <form method="POST" id="registerForm">
+          <div class="mb-3">
+            <label class="form-label fw-bold">
+              <i class="fas fa-user me-1"></i>Nombre de Usuario
+            </label>
+            <input type="text" class="form-control" name="username" 
+                   placeholder="Crea tu nombre de usuario"
+                   required
+                   minlength="3"
+                   maxlength="20">
+            <div class="form-text">
+              Mínimo 3 caracteres, máximo 20. Solo letras, números y guiones bajos.
+            </div>
+          </div>
+          
+          <div class="mb-4">
+            <label class="form-label fw-bold">
+              <i class="fas fa-lock me-1"></i>Contraseña
+            </label>
+            <input type="password" class="form-control" name="password" 
+                   id="password"
+                   placeholder="Crea una contraseña segura"
+                   required
+                   minlength="6">
+            <div class="form-text">
+              La contraseña debe tener al menos 6 caracteres.
+            </div>
+          </div>
+
+          <!-- Indicador de fortaleza de contraseña -->
+          <div class="mb-4">
+            <label class="form-label fw-bold">
+              <i class="fas fa-shield-alt me-1"></i>Fortaleza de la Contraseña
+            </label>
+            <div class="progress mb-2" style="height: 8px;">
+              <div class="progress-bar" id="passwordStrength" style="width: 0%"></div>
+            </div>
+            <small class="text-muted" id="passwordFeedback">Ingresa una contraseña</small>
+          </div>
+
+          <button type="submit" class="btn btn-success btn-lg w-100 py-2 mb-3">
+            <i class="fas fa-user-plus me-2"></i>Crear Cuenta
+          </button>
+
+          <div class="text-center">
+            <p class="text-muted mb-0">¿Ya tienes una cuenta?</p>
+            <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-sm mt-2">
+              <i class="fas fa-sign-in-alt me-1"></i>Iniciar Sesión
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Términos y condiciones -->
+    <div class="card mt-4">
+      <div class="card-body">
+        <h6 class="card-title text-center mb-3">
+          <i class="fas fa-shield-alt me-2 text-info"></i>Seguridad
+        </h6>
+        <div class="text-center">
+          <small class="text-muted">
+            Tus datos están protegidos. Utilizamos encriptación para garantizar la seguridad de tu información.
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
